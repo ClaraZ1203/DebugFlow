@@ -1,0 +1,4 @@
+mode,failure_reason,count
+single_agent,domain_constraint_failure,2
+rag_only,domain_constraint_failure,2
+rag_graph,domain_constraint_failure,2

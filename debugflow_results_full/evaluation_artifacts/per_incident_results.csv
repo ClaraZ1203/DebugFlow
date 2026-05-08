@@ -1,0 +1,11 @@
+incident_id,mode,passed,num_attempts,localized_correctly,root_cause_file,failure_reason,verification_summary
+INC-BQ-002,debugflow,True,1,True,bugs/bq_cost_query.py,passed,All checks passed
+INC-BQ-002,rag_constraints,True,1,True,bugs/bq_cost_query.py,passed,All checks passed
+INC-BQ-002,rag_graph,False,2,True,bugs/bq_cost_query.py,domain_constraint_failure,FAILED — 2 blocker(s): Query scans 184320.0 GB ($900.0) — exceeds 10 GB threshold; Query scans 184320.0 GB ($900.0) — exceeds 10 GB threshold
+INC-BQ-002,rag_only,False,2,True,bugs/bq_cost_query.py,domain_constraint_failure,FAILED — 2 blocker(s): Query scans 184320.0 GB ($900.0) — exceeds 10 GB threshold; Query scans 184320.0 GB ($900.0) — exceeds 10 GB threshold
+INC-BQ-002,single_agent,False,2,True,bugs/bq_cost_query.py,domain_constraint_failure,FAILED — 2 blocker(s): Query scans 184320.0 GB ($900.0) — exceeds 10 GB threshold; Query scans 184320.0 GB ($900.0) — exceeds 10 GB threshold
+INC-DUP-001,debugflow,True,1,True,bugs/duplicate_event_pipeline.py,passed,All checks passed
+INC-DUP-001,rag_constraints,True,1,True,bugs/duplicate_event_pipeline.py,passed,All checks passed
+INC-DUP-001,rag_graph,False,2,True,bugs/duplicate_event_pipeline.py,domain_constraint_failure,FAILED — 1 blocker(s): Retry event was dropped — 1 events lost. Constraint: do not drop valid repeated events.
+INC-DUP-001,rag_only,False,2,True,bugs/duplicate_event_pipeline.py,domain_constraint_failure,FAILED — 1 blocker(s): Retry event was dropped — 1 events lost. Constraint: do not drop valid repeated events.
+INC-DUP-001,single_agent,False,2,True,bugs/duplicate_event_pipeline.py,domain_constraint_failure,FAILED — 1 blocker(s): Retry event was dropped — 1 events lost. Constraint: do not drop valid repeated events.

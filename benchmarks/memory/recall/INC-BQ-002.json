@@ -1,0 +1,310 @@
+[
+  {
+    "entry_id": "20260507160200202235",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-07T16:02:00.202228"
+  },
+  {
+    "entry_id": "20260508165826295698",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T16:58:26.295693"
+  },
+  {
+    "entry_id": "20260508170155114075",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T17:01:55.114069"
+  },
+  {
+    "entry_id": "20260508193101933335",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:31:01.933318"
+  },
+  {
+    "entry_id": "20260508193102435496",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:31:02.435491"
+  },
+  {
+    "entry_id": "20260508193102901838",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:31:02.901833"
+  },
+  {
+    "entry_id": "20260508193757220473",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:37:57.220467"
+  },
+  {
+    "entry_id": "20260508193757568329",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:37:57.568321"
+  },
+  {
+    "entry_id": "20260508193759210268",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:37:59.210263"
+  },
+  {
+    "entry_id": "20260508193818860075",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:38:18.860069"
+  },
+  {
+    "entry_id": "20260508193820421086",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:38:20.421080"
+  },
+  {
+    "entry_id": "20260508193821317619",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:38:21.317611"
+  },
+  {
+    "entry_id": "20260508194803288407",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:48:03.288400"
+  },
+  {
+    "entry_id": "20260508194803681719",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:48:03.681714"
+  },
+  {
+    "entry_id": "20260508194805002941",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:48:05.002936"
+  },
+  {
+    "entry_id": "20260508194805405681",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:48:05.405677"
+  },
+  {
+    "entry_id": "20260508194805960746",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:48:05.960740"
+  },
+  {
+    "entry_id": "20260508194807155902",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:48:07.155897"
+  },
+  {
+    "entry_id": "20260508194808027421",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:48:08.027416"
+  },
+  {
+    "entry_id": "20260508194841205097",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:48:41.205091"
+  },
+  {
+    "entry_id": "20260508194842807243",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:48:42.807238"
+  },
+  {
+    "entry_id": "20260508194843687942",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:48:43.687937"
+  },
+  {
+    "entry_id": "20260508195537466725",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:55:37.466718"
+  },
+  {
+    "entry_id": "20260508195539038322",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:55:39.038316"
+  },
+  {
+    "entry_id": "20260508195539908034",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:55:39.908025"
+  },
+  {
+    "entry_id": "20260508195558925435",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:55:58.925430"
+  },
+  {
+    "entry_id": "20260508195600493521",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:56:00.493516"
+  },
+  {
+    "entry_id": "20260508195601362927",
+    "incident_id": "INC-BQ-002",
+    "agent": "context_builder",
+    "content": "Context built for INC-BQ-002. Archival hits: 1. RAG chunks: 5. Graph: callers=['verifier.py', 'tests/test_bq_cost_query.py'], tests=['tests/test_bq_cost_query.py']. Initial hypothesis: Based on past incident 'BigQuery full table scan \u2014 missing partition filter on order_date': build_order_query accepts st",
+    "tags": [
+      "context_built",
+      "initial"
+    ],
+    "timestamp": "2026-05-08T19:56:01.362921"
+  }
+]

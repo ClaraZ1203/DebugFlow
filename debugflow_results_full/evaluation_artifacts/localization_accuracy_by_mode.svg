@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="24" y="32" font-size="22" font-family="Arial, sans-serif" font-weight="700" fill="#111">Root-Cause Localization Accuracy by Mode</text>
+  <g font-family="Arial, sans-serif">
+    <text x="24" y="78" font-size="15" fill="#222">Single</text><rect x="130" y="55" width="520.0" height="34" fill="#577590" /><text x="660.0" y="78" font-size="14" fill="#222">100%</text><text x="24" y="136" font-size="15" fill="#222">RAG</text><rect x="130" y="113" width="520.0" height="34" fill="#43aa8b" /><text x="660.0" y="136" font-size="14" fill="#222">100%</text><text x="24" y="194" font-size="15" fill="#222">RAG+Graph</text><rect x="130" y="171" width="520.0" height="34" fill="#f9c74f" /><text x="660.0" y="194" font-size="14" fill="#222">100%</text><text x="24" y="252" font-size="15" fill="#222">RAG+Constraints</text><rect x="130" y="229" width="520.0" height="34" fill="#f8961e" /><text x="660.0" y="252" font-size="14" fill="#222">100%</text><text x="24" y="310" font-size="15" fill="#222">DebugFlow</text><rect x="130" y="287" width="520.0" height="34" fill="#277da1" /><text x="660.0" y="310" font-size="14" fill="#222">100%</text>
+  </g>
+</svg>

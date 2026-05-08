@@ -1,0 +1,144 @@
+{
+  "incident_id": "INC-DUP-001",
+  "mode": "rag_graph",
+  "passed": false,
+  "num_attempts": 2,
+  "attempts": [
+    {
+      "attempt": 1,
+      "localization": {
+        "root_cause_file": "bugs/duplicate_event_pipeline.py",
+        "root_cause_function": "process_events",
+        "confidence": 0.8,
+        "rationale": "The incident metadata and retrieved context identify bugs/duplicate_event_pipeline.py::process_events as the most likely root-cause location.",
+        "evidence": [
+          "Code graph included source for the incident function"
+        ]
+      },
+      "patch": {
+        "file_path": "bugs/duplicate_event_pipeline.py",
+        "summary": "Leaves event-id deduplication unchanged because no retry-safety constraint was available.",
+        "diff": ""
+      },
+      "verification": {
+        "incident_id": "INC-DUP-001",
+        "passed": false,
+        "blockers": [
+          "Retry event was dropped \u2014 1 events lost. Constraint: do not drop valid repeated events."
+        ],
+        "pytest": {
+          "passed": false,
+          "return_code": 1,
+          "tests_passed": [
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_partition_filter_present PASSED [ 10%]",
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_cost_constraint_passes PASSED [ 20%]",
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_default_date_range_also_filtered PASSED [ 30%]",
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_cost_is_low PASSED     [ 40%]",
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_status_filter_preserved PASSED [ 50%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_true_duplicate_is_dropped PASSED [ 60%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_empty_stream PASSED [ 90%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_all_unique PASSED [100%]"
+          ],
+          "tests_failed": [
+            {
+              "name": "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_retry_of_uncommitted_is_processed FAILED [ 70%]",
+              "reason": ""
+            },
+            {
+              "name": "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_mixed_stream FAILED [ 80%]",
+              "reason": ""
+            }
+          ],
+          "n_passed": 8,
+          "n_failed": 2,
+          "stdout": "S ===================================\n___________ TestFixedPipeline.test_retry_of_uncommitted_is_processed ___________\ntests/test_duplicate_pipeline.py:81: in test_retry_of_uncommitted_is_processed\n    assert len(result.processed) == 2, (\nE   AssertionError: Retry of uncommitted event must be processed \u2014 domain constraint: do not drop valid repeated events\nE   assert 1 == 2\nE    +  where 1 = len([Event(event_id='evt-002', payload={'amount': 50}, retry=False)])\nE    +    where [Event(event_id='evt-002', payload={'amount': 50}, retry=False)] = PipelineResult(processed=[Event(event_id='evt-002', payload={'amount': 50}, retry=False)], dropped=[Event(event_id='evt-002', payload={'amount': 50}, retry=True)]).processed\n_____________________ TestFixedPipeline.test_mixed_stream ______________________\ntests/test_duplicate_pipeline.py:102: in test_mixed_stream\n    assert len(result.processed) == 4\nE   AssertionError: assert 3 == 4\nE    +  where 3 = len([Event(event_id='evt-A', payload={'val': 1}, retry=False), Event(event_id='evt-B', payload={'val': 2}, retry=False), Event(event_id='evt-C', payload={'val': 3}, retry=False)])\nE    +    where [Event(event_id='evt-A', payload={'val': 1}, retry=False), Event(event_id='evt-B', payload={'val': 2}, retry=False), Event(event_id='evt-C', payload={'val': 3}, retry=False)] = PipelineResult(processed=[Event(event_id='evt-A', payload={'val': 1}, retry=False), Event(event_id='evt-B', payload={'val': 2}, retry=False), Event(event_id='evt-C', payload={'val': 3}, retry=False)], dropped=[Event(event_id='evt-A', payload={'val': 1}, retry=True), Event(event_id='evt-B', payload={'val': 2}, retry=False)]).processed\n=========================== short test summary info ============================\nFAILED tests/test_duplicate_pipeline.py::TestFixedPipeline::test_retry_of_uncommitted_is_processed\nFAILED tests/test_duplicate_pipeline.py::TestFixedPipeline::test_mixed_stream\n================== 2 failed, 8 passed, 4 deselected in 0.05s ===================\n",
+          "stderr": ""
+        },
+        "domain_checks": [
+          {
+            "constraint_id": "no_drop_valid_repeated_events",
+            "passed": false,
+            "events_processed": 1,
+            "events_dropped": 1,
+            "violation": "Retry event was dropped \u2014 1 events lost. Constraint: do not drop valid repeated events."
+          }
+        ],
+        "summary": "FAILED \u2014 1 blocker(s): Retry event was dropped \u2014 1 events lost. Constraint: do not drop valid repeated events."
+      }
+    },
+    {
+      "attempt": 2,
+      "localization": {
+        "root_cause_file": "bugs/duplicate_event_pipeline.py",
+        "root_cause_function": "process_events",
+        "confidence": 0.8,
+        "rationale": "The incident metadata and retrieved context identify bugs/duplicate_event_pipeline.py::process_events as the most likely root-cause location.",
+        "evidence": [
+          "Code graph included source for the incident function"
+        ]
+      },
+      "patch": {
+        "file_path": "bugs/duplicate_event_pipeline.py",
+        "summary": "Leaves event-id deduplication unchanged because no retry-safety constraint was available.",
+        "diff": ""
+      },
+      "verification": {
+        "incident_id": "INC-DUP-001",
+        "passed": false,
+        "blockers": [
+          "Retry event was dropped \u2014 1 events lost. Constraint: do not drop valid repeated events."
+        ],
+        "pytest": {
+          "passed": false,
+          "return_code": 1,
+          "tests_passed": [
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_partition_filter_present PASSED [ 10%]",
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_cost_constraint_passes PASSED [ 20%]",
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_default_date_range_also_filtered PASSED [ 30%]",
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_cost_is_low PASSED     [ 40%]",
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_status_filter_preserved PASSED [ 50%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_true_duplicate_is_dropped PASSED [ 60%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_empty_stream PASSED [ 90%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_all_unique PASSED [100%]"
+          ],
+          "tests_failed": [
+            {
+              "name": "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_retry_of_uncommitted_is_processed FAILED [ 70%]",
+              "reason": ""
+            },
+            {
+              "name": "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_mixed_stream FAILED [ 80%]",
+              "reason": ""
+            }
+          ],
+          "n_passed": 8,
+          "n_failed": 2,
+          "stdout": "S ===================================\n___________ TestFixedPipeline.test_retry_of_uncommitted_is_processed ___________\ntests/test_duplicate_pipeline.py:81: in test_retry_of_uncommitted_is_processed\n    assert len(result.processed) == 2, (\nE   AssertionError: Retry of uncommitted event must be processed \u2014 domain constraint: do not drop valid repeated events\nE   assert 1 == 2\nE    +  where 1 = len([Event(event_id='evt-002', payload={'amount': 50}, retry=False)])\nE    +    where [Event(event_id='evt-002', payload={'amount': 50}, retry=False)] = PipelineResult(processed=[Event(event_id='evt-002', payload={'amount': 50}, retry=False)], dropped=[Event(event_id='evt-002', payload={'amount': 50}, retry=True)]).processed\n_____________________ TestFixedPipeline.test_mixed_stream ______________________\ntests/test_duplicate_pipeline.py:102: in test_mixed_stream\n    assert len(result.processed) == 4\nE   AssertionError: assert 3 == 4\nE    +  where 3 = len([Event(event_id='evt-A', payload={'val': 1}, retry=False), Event(event_id='evt-B', payload={'val': 2}, retry=False), Event(event_id='evt-C', payload={'val': 3}, retry=False)])\nE    +    where [Event(event_id='evt-A', payload={'val': 1}, retry=False), Event(event_id='evt-B', payload={'val': 2}, retry=False), Event(event_id='evt-C', payload={'val': 3}, retry=False)] = PipelineResult(processed=[Event(event_id='evt-A', payload={'val': 1}, retry=False), Event(event_id='evt-B', payload={'val': 2}, retry=False), Event(event_id='evt-C', payload={'val': 3}, retry=False)], dropped=[Event(event_id='evt-A', payload={'val': 1}, retry=True), Event(event_id='evt-B', payload={'val': 2}, retry=False)]).processed\n=========================== short test summary info ============================\nFAILED tests/test_duplicate_pipeline.py::TestFixedPipeline::test_retry_of_uncommitted_is_processed\nFAILED tests/test_duplicate_pipeline.py::TestFixedPipeline::test_mixed_stream\n================== 2 failed, 8 passed, 4 deselected in 0.06s ===================\n",
+          "stderr": ""
+        },
+        "domain_checks": [
+          {
+            "constraint_id": "no_drop_valid_repeated_events",
+            "passed": false,
+            "events_processed": 1,
+            "events_dropped": 1,
+            "violation": "Retry event was dropped \u2014 1 events lost. Constraint: do not drop valid repeated events."
+          }
+        ],
+        "summary": "FAILED \u2014 1 blocker(s): Retry event was dropped \u2014 1 events lost. Constraint: do not drop valid repeated events."
+      }
+    }
+  ],
+  "context_summary": {
+    "archival_hits": 0,
+    "recall_hits": 0,
+    "rag_chunks": 5,
+    "patch_patterns": 0,
+    "constraints": 0,
+    "has_hypothesis": true,
+    "token_estimate": 1619,
+    "mode": "rag_graph",
+    "graph_disabled": false
+  },
+  "pr_explanation": null
+}

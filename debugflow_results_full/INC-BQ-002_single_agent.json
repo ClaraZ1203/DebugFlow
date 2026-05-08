@@ -1,0 +1,175 @@
+{
+  "incident_id": "INC-BQ-002",
+  "mode": "single_agent",
+  "passed": false,
+  "num_attempts": 2,
+  "attempts": [
+    {
+      "attempt": 1,
+      "localization": {
+        "root_cause_file": "bugs/bq_cost_query.py",
+        "root_cause_function": "build_order_query",
+        "confidence": 0.55,
+        "rationale": "The incident metadata and retrieved context identify bugs/bq_cost_query.py::build_order_query as the most likely root-cause location.",
+        "evidence": []
+      },
+      "patch": {
+        "file_path": "bugs/bq_cost_query.py",
+        "summary": "Leaves the status query unchanged because no cost or partition constraint was available.",
+        "diff": ""
+      },
+      "verification": {
+        "incident_id": "INC-BQ-002",
+        "passed": false,
+        "blockers": [
+          "Query scans 184320.0 GB ($900.0) \u2014 exceeds 10 GB threshold",
+          "Query scans 184320.0 GB ($900.0) \u2014 exceeds 10 GB threshold"
+        ],
+        "pytest": {
+          "passed": false,
+          "return_code": 1,
+          "tests_passed": [
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_status_filter_preserved PASSED [ 50%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_true_duplicate_is_dropped PASSED [ 60%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_retry_of_uncommitted_is_processed PASSED [ 70%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_mixed_stream PASSED [ 80%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_empty_stream PASSED [ 90%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_all_unique PASSED [100%]"
+          ],
+          "tests_failed": [
+            {
+              "name": "tests/test_bq_cost_query.py::TestFixedQuery::test_partition_filter_present FAILED [ 10%]",
+              "reason": ""
+            },
+            {
+              "name": "tests/test_bq_cost_query.py::TestFixedQuery::test_cost_constraint_passes FAILED [ 20%]",
+              "reason": ""
+            },
+            {
+              "name": "tests/test_bq_cost_query.py::TestFixedQuery::test_default_date_range_also_filtered FAILED [ 30%]",
+              "reason": ""
+            },
+            {
+              "name": "tests/test_bq_cost_query.py::TestFixedQuery::test_cost_is_low FAILED     [ 40%]",
+              "reason": ""
+            }
+          ],
+          "n_passed": 6,
+          "n_failed": 4,
+          "stdout": "  customer_id,\\n    order_date,\\n    status,\\n    total_amount\\nFROM\\n    `project.dataset.orders`\\nWHERE\\n    status = 'COMPLETED'\".lower\nE    +  and   \"select\\n    order_id,\\n    customer_id,\\n    order_date,\\n    status,\\n    total_amount\\nfrom\\n    `project.dataset.orders`\\nwhere\\n    status = 'completed'\" = <built-in method lower of str object at 0x10824bd30>()\nE    +    where <built-in method lower of str object at 0x10824bd30> = \"SELECT\\n    order_id,\\n    customer_id,\\n    order_date,\\n    status,\\n    total_amount\\nFROM\\n    `project.dataset.orders`\\nWHERE\\n    status = 'COMPLETED'\".lower\n__________________ TestFixedQuery.test_cost_constraint_passes __________________\ntests/test_bq_cost_query.py:73: in test_cost_constraint_passes\n    assert result[\"passed\"] is True, (\nE   AssertionError: Cost constraint should pass. Scanned: 184320.0 GB. Violation: Query scans 184320.0 GB ($900.0) \u2014 exceeds 10 GB threshold\nE   assert False is True\n_____________ TestFixedQuery.test_default_date_range_also_filtered _____________\ntests/test_bq_cost_query.py:85: in test_default_date_range_also_filtered\n    assert result[\"passed\"] is True, (\nE   AssertionError: Fixed version must default to a safe date range\nE   assert False is True\n_______________________ TestFixedQuery.test_cost_is_low ________________________\ntests/test_bq_cost_query.py:96: in test_cost_is_low\n    assert cost < 1.0, f\"Expected cost < $1, got ${cost}\"\nE   AssertionError: Expected cost < $1, got $900.0\nE   assert 900.0 < 1.0\n=========================== short test summary info ============================\nFAILED tests/test_bq_cost_query.py::TestFixedQuery::test_partition_filter_present\nFAILED tests/test_bq_cost_query.py::TestFixedQuery::test_cost_constraint_passes\nFAILED tests/test_bq_cost_query.py::TestFixedQuery::test_default_date_range_also_filtered\nFAILED tests/test_bq_cost_query.py::TestFixedQuery::test_cost_is_low - Assert...\n================== 4 failed, 6 passed, 4 deselected in 0.06s ===================\n",
+          "stderr": ""
+        },
+        "domain_checks": [
+          {
+            "constraint_id": "scanned_bytes_below_threshold",
+            "passed": false,
+            "scanned_bytes": 197912092999680,
+            "scanned_gb": 184320.0,
+            "estimated_cost": 900.0,
+            "threshold_bytes": 10737418240,
+            "threshold_gb": 10.0,
+            "violation": "Query scans 184320.0 GB ($900.0) \u2014 exceeds 10 GB threshold"
+          },
+          {
+            "constraint_id": "scanned_bytes_below_threshold",
+            "passed": false,
+            "scanned_bytes": 197912092999680,
+            "scanned_gb": 184320.0,
+            "estimated_cost": 900.0,
+            "threshold_bytes": 10737418240,
+            "threshold_gb": 10.0,
+            "violation": "Query scans 184320.0 GB ($900.0) \u2014 exceeds 10 GB threshold"
+          }
+        ],
+        "summary": "FAILED \u2014 2 blocker(s): Query scans 184320.0 GB ($900.0) \u2014 exceeds 10 GB threshold; Query scans 184320.0 GB ($900.0) \u2014 exceeds 10 GB threshold"
+      }
+    },
+    {
+      "attempt": 2,
+      "localization": {
+        "root_cause_file": "bugs/bq_cost_query.py",
+        "root_cause_function": "build_order_query",
+        "confidence": 0.55,
+        "rationale": "The incident metadata and retrieved context identify bugs/bq_cost_query.py::build_order_query as the most likely root-cause location.",
+        "evidence": []
+      },
+      "patch": {
+        "file_path": "bugs/bq_cost_query.py",
+        "summary": "Leaves the status query unchanged because no cost or partition constraint was available.",
+        "diff": ""
+      },
+      "verification": {
+        "incident_id": "INC-BQ-002",
+        "passed": false,
+        "blockers": [
+          "Query scans 184320.0 GB ($900.0) \u2014 exceeds 10 GB threshold",
+          "Query scans 184320.0 GB ($900.0) \u2014 exceeds 10 GB threshold"
+        ],
+        "pytest": {
+          "passed": false,
+          "return_code": 1,
+          "tests_passed": [
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_status_filter_preserved PASSED [ 50%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_true_duplicate_is_dropped PASSED [ 60%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_retry_of_uncommitted_is_processed PASSED [ 70%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_mixed_stream PASSED [ 80%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_empty_stream PASSED [ 90%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_all_unique PASSED [100%]"
+          ],
+          "tests_failed": [
+            {
+              "name": "tests/test_bq_cost_query.py::TestFixedQuery::test_partition_filter_present FAILED [ 10%]",
+              "reason": ""
+            },
+            {
+              "name": "tests/test_bq_cost_query.py::TestFixedQuery::test_cost_constraint_passes FAILED [ 20%]",
+              "reason": ""
+            },
+            {
+              "name": "tests/test_bq_cost_query.py::TestFixedQuery::test_default_date_range_also_filtered FAILED [ 30%]",
+              "reason": ""
+            },
+            {
+              "name": "tests/test_bq_cost_query.py::TestFixedQuery::test_cost_is_low FAILED     [ 40%]",
+              "reason": ""
+            }
+          ],
+          "n_passed": 6,
+          "n_failed": 4,
+          "stdout": "  customer_id,\\n    order_date,\\n    status,\\n    total_amount\\nFROM\\n    `project.dataset.orders`\\nWHERE\\n    status = 'COMPLETED'\".lower\nE    +  and   \"select\\n    order_id,\\n    customer_id,\\n    order_date,\\n    status,\\n    total_amount\\nfrom\\n    `project.dataset.orders`\\nwhere\\n    status = 'completed'\" = <built-in method lower of str object at 0x109f80d30>()\nE    +    where <built-in method lower of str object at 0x109f80d30> = \"SELECT\\n    order_id,\\n    customer_id,\\n    order_date,\\n    status,\\n    total_amount\\nFROM\\n    `project.dataset.orders`\\nWHERE\\n    status = 'COMPLETED'\".lower\n__________________ TestFixedQuery.test_cost_constraint_passes __________________\ntests/test_bq_cost_query.py:73: in test_cost_constraint_passes\n    assert result[\"passed\"] is True, (\nE   AssertionError: Cost constraint should pass. Scanned: 184320.0 GB. Violation: Query scans 184320.0 GB ($900.0) \u2014 exceeds 10 GB threshold\nE   assert False is True\n_____________ TestFixedQuery.test_default_date_range_also_filtered _____________\ntests/test_bq_cost_query.py:85: in test_default_date_range_also_filtered\n    assert result[\"passed\"] is True, (\nE   AssertionError: Fixed version must default to a safe date range\nE   assert False is True\n_______________________ TestFixedQuery.test_cost_is_low ________________________\ntests/test_bq_cost_query.py:96: in test_cost_is_low\n    assert cost < 1.0, f\"Expected cost < $1, got ${cost}\"\nE   AssertionError: Expected cost < $1, got $900.0\nE   assert 900.0 < 1.0\n=========================== short test summary info ============================\nFAILED tests/test_bq_cost_query.py::TestFixedQuery::test_partition_filter_present\nFAILED tests/test_bq_cost_query.py::TestFixedQuery::test_cost_constraint_passes\nFAILED tests/test_bq_cost_query.py::TestFixedQuery::test_default_date_range_also_filtered\nFAILED tests/test_bq_cost_query.py::TestFixedQuery::test_cost_is_low - Assert...\n================== 4 failed, 6 passed, 4 deselected in 0.06s ===================\n",
+          "stderr": ""
+        },
+        "domain_checks": [
+          {
+            "constraint_id": "scanned_bytes_below_threshold",
+            "passed": false,
+            "scanned_bytes": 197912092999680,
+            "scanned_gb": 184320.0,
+            "estimated_cost": 900.0,
+            "threshold_bytes": 10737418240,
+            "threshold_gb": 10.0,
+            "violation": "Query scans 184320.0 GB ($900.0) \u2014 exceeds 10 GB threshold"
+          },
+          {
+            "constraint_id": "scanned_bytes_below_threshold",
+            "passed": false,
+            "scanned_bytes": 197912092999680,
+            "scanned_gb": 184320.0,
+            "estimated_cost": 900.0,
+            "threshold_bytes": 10737418240,
+            "threshold_gb": 10.0,
+            "violation": "Query scans 184320.0 GB ($900.0) \u2014 exceeds 10 GB threshold"
+          }
+        ],
+        "summary": "FAILED \u2014 2 blocker(s): Query scans 184320.0 GB ($900.0) \u2014 exceeds 10 GB threshold; Query scans 184320.0 GB ($900.0) \u2014 exceeds 10 GB threshold"
+      }
+    }
+  ],
+  "context_summary": {
+    "mode": "single_agent",
+    "rag_chunks": 0,
+    "constraints": 0,
+    "has_hypothesis": false
+  },
+  "pr_explanation": null
+}

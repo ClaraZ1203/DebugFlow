@@ -1,0 +1,73 @@
+{
+  "incident_id": "INC-DUP-001",
+  "mode": "rag_constraints",
+  "passed": true,
+  "num_attempts": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "localization": {
+        "root_cause_file": "bugs/duplicate_event_pipeline.py",
+        "root_cause_function": "process_events",
+        "confidence": 0.8,
+        "rationale": "The incident metadata and retrieved context identify bugs/duplicate_event_pipeline.py::process_events as the most likely root-cause location.",
+        "evidence": [
+          "Domain constraints point at repair requirements: no_drop_valid_repeated_events"
+        ]
+      },
+      "patch": {
+        "file_path": "bugs/duplicate_event_pipeline.py",
+        "summary": "Preserve valid retry deliveries while still dropping true duplicates.",
+        "diff": "--- bugs/duplicate_event_pipeline.py\n+++ bugs/duplicate_event_pipeline.py\n@@ -44,14 +44,14 @@\n     even though they should be processed \u2014 the original may not\n     have been committed.\n     \"\"\"\n-    result   = PipelineResult()\n-    seen_ids: set[str] = set()          # BUG: too aggressive \u2014 drops retries\n+    result = PipelineResult()\n+    committed_ids: set[str] = set()\n \n     for event in events:\n-        if event.event_id in seen_ids:\n-            result.dropped.append(event)  # silently drops valid retries\n+        if event.event_id in committed_ids and not event.retry:\n+            result.dropped.append(event)\n         else:\n-            seen_ids.add(event.event_id)\n             result.processed.append(event)\n+            committed_ids.add(event.event_id)\n \n     return result\n"
+      },
+      "verification": {
+        "incident_id": "INC-DUP-001",
+        "passed": true,
+        "blockers": [],
+        "pytest": {
+          "passed": true,
+          "return_code": 0,
+          "tests_passed": [
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_partition_filter_present PASSED [ 10%]",
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_cost_constraint_passes PASSED [ 20%]",
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_default_date_range_also_filtered PASSED [ 30%]",
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_cost_is_low PASSED     [ 40%]",
+            "tests/test_bq_cost_query.py::TestFixedQuery::test_status_filter_preserved PASSED [ 50%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_true_duplicate_is_dropped PASSED [ 60%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_retry_of_uncommitted_is_processed PASSED [ 70%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_mixed_stream PASSED [ 80%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_empty_stream PASSED [ 90%]",
+            "tests/test_duplicate_pipeline.py::TestFixedPipeline::test_all_unique PASSED [100%]"
+          ],
+          "tests_failed": [],
+          "n_passed": 10,
+          "n_failed": 0,
+          "stdout": "============================= test session starts ==============================\nplatform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Users/clarazhang/UWMadison/26spring/cs839-ai-agents/debugflow/venv/bin/python\ncachedir: .pytest_cache\nrootdir: /private/var/folders/c1/dy5_853s1ns6fvr0nzrhv6qh0000gn/T/debugflow-verify-9e4eng17/repo\nplugins: anyio-4.12.1\ncollecting ... collected 14 items / 4 deselected / 10 selected\n\ntests/test_bq_cost_query.py::TestFixedQuery::test_partition_filter_present PASSED [ 10%]\ntests/test_bq_cost_query.py::TestFixedQuery::test_cost_constraint_passes PASSED [ 20%]\ntests/test_bq_cost_query.py::TestFixedQuery::test_default_date_range_also_filtered PASSED [ 30%]\ntests/test_bq_cost_query.py::TestFixedQuery::test_cost_is_low PASSED     [ 40%]\ntests/test_bq_cost_query.py::TestFixedQuery::test_status_filter_preserved PASSED [ 50%]\ntests/test_duplicate_pipeline.py::TestFixedPipeline::test_true_duplicate_is_dropped PASSED [ 60%]\ntests/test_duplicate_pipeline.py::TestFixedPipeline::test_retry_of_uncommitted_is_processed PASSED [ 70%]\ntests/test_duplicate_pipeline.py::TestFixedPipeline::test_mixed_stream PASSED [ 80%]\ntests/test_duplicate_pipeline.py::TestFixedPipeline::test_empty_stream PASSED [ 90%]\ntests/test_duplicate_pipeline.py::TestFixedPipeline::test_all_unique PASSED [100%]\n\n======================= 10 passed, 4 deselected in 0.03s =======================\n",
+          "stderr": ""
+        },
+        "domain_checks": [
+          {
+            "constraint_id": "no_drop_valid_repeated_events",
+            "passed": true,
+            "events_processed": 2,
+            "events_dropped": 0,
+            "violation": null
+          }
+        ],
+        "summary": "All checks passed"
+      }
+    }
+  ],
+  "context_summary": {
+    "archival_hits": 0,
+    "recall_hits": 0,
+    "rag_chunks": 5,
+    "patch_patterns": 0,
+    "constraints": 1,
+    "has_hypothesis": true,
+    "token_estimate": 1619,
+    "mode": "rag_constraints",
+    "graph_disabled": true
+  },
+  "pr_explanation": "Repair for INC-DUP-001 is validated. Root cause localized to bugs/duplicate_event_pipeline.py::process_events. Preserve valid retry deliveries while still dropping true duplicates. Verifier summary: All checks passed."
+}

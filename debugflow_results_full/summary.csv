@@ -1,0 +1,11 @@
+incident_id,mode,passed,num_attempts,root_cause_file,verification_summary,result_path
+INC-BQ-002,single_agent,False,2,bugs/bq_cost_query.py,FAILED — 2 blocker(s): Query scans 184320.0 GB ($900.0) — exceeds 10 GB threshold; Query scans 184320.0 GB ($900.0) — exceeds 10 GB threshold,debugflow_results_full/INC-BQ-002_single_agent.json
+INC-BQ-002,rag_only,False,2,bugs/bq_cost_query.py,FAILED — 2 blocker(s): Query scans 184320.0 GB ($900.0) — exceeds 10 GB threshold; Query scans 184320.0 GB ($900.0) — exceeds 10 GB threshold,debugflow_results_full/INC-BQ-002_rag_only.json
+INC-BQ-002,rag_graph,False,2,bugs/bq_cost_query.py,FAILED — 2 blocker(s): Query scans 184320.0 GB ($900.0) — exceeds 10 GB threshold; Query scans 184320.0 GB ($900.0) — exceeds 10 GB threshold,debugflow_results_full/INC-BQ-002_rag_graph.json
+INC-BQ-002,rag_constraints,True,1,bugs/bq_cost_query.py,All checks passed,debugflow_results_full/INC-BQ-002_rag_constraints.json
+INC-BQ-002,debugflow,True,1,bugs/bq_cost_query.py,All checks passed,debugflow_results_full/INC-BQ-002_debugflow.json
+INC-DUP-001,single_agent,False,2,bugs/duplicate_event_pipeline.py,FAILED — 1 blocker(s): Retry event was dropped — 1 events lost. Constraint: do not drop valid repeated events.,debugflow_results_full/INC-DUP-001_single_agent.json
+INC-DUP-001,rag_only,False,2,bugs/duplicate_event_pipeline.py,FAILED — 1 blocker(s): Retry event was dropped — 1 events lost. Constraint: do not drop valid repeated events.,debugflow_results_full/INC-DUP-001_rag_only.json
+INC-DUP-001,rag_graph,False,2,bugs/duplicate_event_pipeline.py,FAILED — 1 blocker(s): Retry event was dropped — 1 events lost. Constraint: do not drop valid repeated events.,debugflow_results_full/INC-DUP-001_rag_graph.json
+INC-DUP-001,rag_constraints,True,1,bugs/duplicate_event_pipeline.py,All checks passed,debugflow_results_full/INC-DUP-001_rag_constraints.json
+INC-DUP-001,debugflow,True,1,bugs/duplicate_event_pipeline.py,All checks passed,debugflow_results_full/INC-DUP-001_debugflow.json
